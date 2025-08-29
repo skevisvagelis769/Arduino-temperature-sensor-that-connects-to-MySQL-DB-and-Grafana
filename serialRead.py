@@ -3,13 +3,17 @@ import serial
 import time 
 import csv
 import mysql.connector 
+import os
+test = os.system('ls /dev/ttyUSB* > port.txt')
+f = open("port.txt")
+ARDUINO_PORT = f.read().strip('\n')
 
 cnx = mysql.connector.connect(user='root',password='8716',host='127.0.0.1',database='temps')
 cursor = cnx.cursor()
 
 ports = list_ports.comports()
 for port in ports : print(port) 
-ARDUINO_PORT = '/dev/ttyUSB0' #COM3
+#ARDUINO_PORT = '/dev/ttyUSB1' #COM3
 
 serialCom = serial.Serial(ARDUINO_PORT,9600)
 serialCom.setDTR(False)
