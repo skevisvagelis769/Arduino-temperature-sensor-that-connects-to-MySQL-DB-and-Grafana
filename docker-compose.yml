@@ -1,0 +1,8 @@
+mysql:
+  build: ./mysql
+  restart: always
+  environment:
+    MYSQL_DATABASE: 'temps'
+    MYSQL_ROOT_PASSWORD: '8716'
+  ports:
+    - '3307:3306'

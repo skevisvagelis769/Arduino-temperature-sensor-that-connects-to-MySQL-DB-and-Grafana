@@ -12,4 +12,4 @@ WORKDIR /usr/app/src
 
 COPY serialRead.py ./
 
-CMD ["python3","./serialRead.py"]
+CMD ["python3","serialRead.py"]

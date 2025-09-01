@@ -8,7 +8,7 @@ test = os.system('ls /dev/ttyUSB* > port.txt')
 f = open("port.txt")
 ARDUINO_PORT = f.read().strip('\n')
 
-cnx = mysql.connector.connect(user='root',password='8716',host='127.0.0.1',database='temps')
+cnx = mysql.connector.connect(user='root',password='8716',host='127.0.0.1',port=3307,database='temps')
 cursor = cnx.cursor()
 
 ports = list_ports.comports()
@@ -21,9 +21,9 @@ time.sleep(1)
 serialCom.flushInput()
 serialCom.setDTR(True)
 
-kmax = 10000
+kmax = 100
 batch_values = []
-batch_size=1000
+batch_size=10
 for k in range(kmax):
     try:
         s_bytes = serialCom.readline()
@@ -40,7 +40,7 @@ for k in range(kmax):
         if len(batch_values)>=batch_size:
             
             add_temp = ("INSERT INTO temperatures" 
-            "(tmp,hum)"
+            "(temp,hum)"
             "VALUES(%s , %s)")
             cursor.executemany(add_temp,batch_values)
             cnx.commit()
@@ -50,8 +50,8 @@ for k in range(kmax):
        # print("this is v1 "+str(v1))
        
         
-    except:
-        print("oopsie daisy")
+    except Exception as e:
+        print(str(e))
 
 cursor.close()
 cnx.close()
